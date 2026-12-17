@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Help, Terms & Conditions - Khidmah</title>
+  <style>
+    body {
+      background-image: url("background.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      color: black;
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px 30px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: pageFadeIn 0.7s ease-out forwards;
+      transition: opacity 0.6s ease-out;
+    }
+
+    body.fade-out {
+      opacity: 0 !important;
+      animation: none;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Slide in smoothly from the left */
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Get-up animation (fade + slide up) for Continue button */
+    @keyframes getUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      opacity: 0;
+      animation: slideFromLeft 0.8s ease-out 0.15s forwards;
+    }
+
+    p {
+      white-space: pre-line;
+      opacity: 0;
+      animation: slideFromLeft 0.9s ease-out 0.35s forwards;
+    }
+
+    .continue-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      opacity: 0;
+      animation: getUp 0.8s ease-out 0.6s forwards;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .continue-btn:hover {
+      background-color: #218838;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Help, Terms & Conditions</h1>
+  <p>Assalamu Alaikum wa Rahmatullahi wa Barakatuh!
+
+Welcome to our Islamic website. We are here to help you learn, explore, and stay connected with Islam. Our goal is to provide useful Islamic information, resources, and guidance to make your experience easy and beneficial.
+
+How Can We Help You?
+1. About Our Website
+
+Our website is dedicated to sharing Islamic knowledge, educational content, Quranic resources, Hadith, Duas, and other useful Islamic information.
+
+2. Finding Islamic Content
+
+You can easily browse our website to explore:
+
+Hadith and Sunnah
+Daily Duas and Azka
+Prayer and Islamic Guidance
+3. Website Navigation
+
+Use the navigation menu to visit different sections of our website. Each page is designed to help you find the information you need quickly and easily.
+
+4. Report a Problem
+
+If you experience any technical issues, broken links, incorrect information, or problems using our website, please let us know. We appreciate your feedback and will try our best to resolve the issue.
+
+5. Contact Us
+
+If you have any questions, suggestions, or need assistance, please contact us through our Contact Us page or email:- muhammadibrahimguroo14@gmail.com
+
+Frequently Asked Questions (FAQs)
+
+Q1. Is this website free to use?
+
+Yes! Our website is free to access, and everyone is welcome to explore its Islamic resources.
+
+Q2. Can I share Islamic content from this website?
+
+Yes, you are welcome to share our content for educational and beneficial purposes, while respecting copyright and giving proper credit where required.
+
+Q3. Can I suggest new Islamic topics?
+
+Absolutely! We welcome your suggestions and ideas for improving our website.
+
+Q4. What should I do if I find incorrect Islamic information?
+
+Please contact us and provide the page link along with the details of the issue so we can review it.
+
+Q5. Does this website provide Islamic religious rulings (Fatwas)?
+
+Our website is intended for educational purposes. For personal religious rulings, please consult a qualified Islamic scholar.
+
+Your Feedback Matters
+
+We continuously work to improve our website and provide a better experience for everyone. Your suggestions, feedback, and support are always appreciated.
+
+JazakAllahu Khairan!
+
+May Allah bless you, increase your knowledge, and guide us all on the straight path.
+
+BarakAllahu Feekum!.</p>
+
+  <a href="3rd pg.html" class="continue-btn">Continue</a>
+
+  <script>
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const destination = this.getAttribute('href');
+        if (!destination || destination.startsWith('#')) return;
+
+        e.preventDefault();
+        document.body.classList.add('fade-out');
+
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 600);
+      });
+    });
+
+    window.addEventListener('pageshow', () => {
+      document.body.classList.remove('fade-out');
+    });
+  </script>
+
+</body>
+</html>

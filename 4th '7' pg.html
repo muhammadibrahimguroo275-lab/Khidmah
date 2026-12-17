@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Khidmah - Workspace</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      background-color: #FFFDD0;
+      margin: 0;
+      padding: 15px 20px;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      animation: pageFadeIn 0.7s ease-out;
+      transition: opacity 0.5s ease-out;
+    }
+
+    body.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Header & Section Tabs */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+    .brand-area { display: flex; align-items: center; gap: 14px; }
+    .brand { font-size: 24px; font-weight: bold; color: #007bff; }
+    .back-link { text-decoration: none; color: #555; font-size: 14px; font-weight: bold; }
+    .back-link:hover { color: #007bff; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      padding: 9px 18px;
+      border: 1px solid #007bff;
+      border-radius: 20px;
+      background: #fff;
+      color: #007bff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .tab-btn:hover { background: #e7f1ff; }
+    .tab-btn.active { background: #007bff; color: #fff; }
+
+    /* Toolbar & Notebook */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 10px;
+    }
+    button, input[type="color"] {
+      padding: 7px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #f8f9fa;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    input[type="color"] { padding: 2px 4px; height: 36px; width: 48px; }
+    button:hover { background: #e2e6ea; }
+    .toolbar button.active { background: #007bff; color: white; border-color: #007bff; }
+    .save-btn { background: #28a745; color: white; border: none; font-weight: bold; }
+    .save-btn:hover { background: #218838; }
+
+    .note-title {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .workspace {
+      position: relative;
+      min-height: 360px;
+      background-color: #ffffff;
+      border: 2px solid #d4cfa3;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .grid-lined {
+      background-image: linear-gradient(to bottom, transparent 27px, #b8d4f0 28px);
+      background-size: 100% 28px;
+    }
+
+    #textLayer {
+      position: absolute;
+      inset: 0;
+      padding: 16px 20px;
+      font-size: 18px;
+      line-height: 28px;
+      outline: none;
+      overflow-y: auto;
+      color: #000000;
+    }
+
+    /* Saved Notes Display */
+    .saved-box {
+      margin-top: 16px;
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .saved-box h3 { margin: 0 0 12px 0; color: #007bff; font-size: 18px; }
+    .note-card {
+      background: #fdfcf0;
+      border: 1px solid #e0d8a8;
+      border-left: 5px solid #28a745;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .del-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .del-btn:hover { background: #c82333; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <div class="header">
+    <div class="brand-area">
+      <span class="brand">Khidmah</span>
+      <a href="3rd pg.html" class="back-link">← Back</a>
+    </div>
+    <div class="tabs">
+      <a href="4th '7' pg.html" class="tab-btn active">Add a Note</a>
+      <a href="tasks.html" class="tab-btn">Tasks</a>
+      <a href="hadiths.html" class="tab-btn">Hadiths</a>
+    </div>
+  </div>
+
+  <!-- Customizable Note Workspace -->
+  <div class="toolbar">
+    <button id="typeBtn" class="active" onclick="focusText()">Type Text</button>
+    <button onclick="newNote()">+ New Note</button>
+    <label style="font-size:14px; font-weight:bold;">Text Color:</label>
+    <input type="color" id="colorPicker" value="#000000" title="Text Color" oninput="changeTextColor(this.value)">
+    <button class="save-btn" onclick="saveNote()">Save Note</button>
+  </div>
+
+  <input type="text" id="noteTitle" class="note-title" placeholder="Enter Note Title...">
+
+  <div class="workspace grid-lined">
+    <div id="textLayer" contenteditable="true" spellcheck="false" onfocus="clearPlaceholder()">Write your note here...</div>
+  </div>
+
+  <!-- Saved Notes Section -->
+  <div class="saved-box">
+    <h3>Saved Notes</h3>
+    <div id="savedNotesList"></div>
+  </div>
+
+  <script>
+    const textLayer = document.getElementById('textLayer');
+    const colorPicker = document.getElementById('colorPicker');
+    let notes = JSON.parse(localStorage.getItem('khidmah_notes') || '[]');
+    let editingId = null;
+
+    function focusText() {
+      textLayer.focus();
+    }
+
+    function clearPlaceholder() {
+      if (textLayer.innerText.trim() === 'Write your note here...') {
+        textLayer.innerHTML = '';
+      }
+    }
+
+    function changeTextColor(color) {
+      textLayer.style.color = color;
+    }
+
+    function newNote() {
+      editingId = null;
+      document.getElementById('noteTitle').value = '';
+      textLayer.innerHTML = 'Write your note here...';
+      colorPicker.value = '#000000';
+      textLayer.style.color = '#000000';
+    }
+
+    function saveNote() {
+      const title = document.getElementById('noteTitle').value.trim() || 'Untitled Note';
+      const content = textLayer.innerHTML.trim();
+      const plain = textLayer.innerText.trim();
+      const color = colorPicker.value;
+
+      if (!plain || plain === 'Write your note here...') {
+        alert('Please write your note first!');
+        return;
+      }
+
+      if (editingId) {
+        const index = notes.findIndex(n => n.id === editingId);
+        if (index !== -1) {
+          notes[index] = { id: editingId, title: title, text: content, color: color };
+        }
+      } else {
+        notes.unshift({ id: Date.now(), title: title, text: content, color: color });
+      }
+
+      localStorage.setItem('khidmah_notes', JSON.stringify(notes));
+      renderNotes();
+      newNote();
+      alert('Note saved!');
+    }
+
+    function openNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+      editingId = note.id;
+      document.getElementById('noteTitle').value = note.title;
+      textLayer.innerHTML = note.text;
+      colorPicker.value = note.color || '#000000';
+      textLayer.style.color = note.color || '#000000';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteNote(id) {
+      notes = notes.filter(n => n.id !== id);
+      if (editingId === id) newNote();
+      localStorage.setItem('khidmah_notes', JSON.stringify(notes));
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('savedNotesList');
+      list.innerHTML = '';
+
+      if (notes.length === 0) {
+        list.innerHTML = '<p style="color:#666; margin:0;">No saved notes yet.</p>';
+        return;
+      }
+
+      notes.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'note-card';
+
+        const info = document.createElement('div');
+        info.style.flex = '1';
+
+        const titleEl = document.createElement('strong');
+        titleEl.style.fontSize = '16px';
+        titleEl.textContent = n.title;
+
+        const preview = document.createElement('div');
+        preview.style.cssText = 'margin-top:5px; font-size:14px; color:' + (n.color || '#000000') + ';';
+        preview.innerHTML = n.text;
+
+        info.appendChild(titleEl);
+        info.appendChild(preview);
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex; gap:6px;';
+
+        const openBtn = document.createElement('button');
+        openBtn.textContent = 'Open';
+        openBtn.onclick = function() { openNote(n.id); };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'del-btn';
+        delBtn.textContent = 'Delete';
+        delBtn.onclick = function() { deleteNote(n.id); };
+
+        actions.appendChild(openBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }
+
+    // Smooth fade-out when clicking navigation links
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const destination = this.getAttribute('href');
+        if (!destination || destination.startsWith('#')) return;
+
+        e.preventDefault();
+        document.body.classList.add('fade-out');
+
+        setTimeout(() => {
+          window.location.href = encodeURI(destination);
+        }, 500);
+      });
+    });
+
+    window.addEventListener('pageshow', () => {
+      document.body.classList.remove('fade-out');
+    });
+
+    renderNotes();
+  </script>
+
+</body>
+</html>
